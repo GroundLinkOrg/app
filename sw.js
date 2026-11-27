@@ -24,7 +24,7 @@
 // which is what makes the browser install the new worker at all — the old
 // byte-stable SW was why users kept seeing stale builds. In dev / unbuilt
 // copies the placeholder survives; collapse it to 'dev'.
-let BUILD_ID = '0.16.1-beta+4634ee4';
+let BUILD_ID = '0.16.2-beta+cac75f8';
 if (BUILD_ID.includes('GL_BUILD_ID')) BUILD_ID = 'dev';
 
 // Shell cache is per-build: the activate step deletes every other groundlink
@@ -83,7 +83,7 @@ const TILE_HOST_PATTERNS = [
 // activate step also deletes anything an older build stored.
 // M53: Esri Wayback releases and their metadata are the same imagery under Esri's terms.
 // M56 phase 5: every connector whose licence says `offline: false` is here —
-// Esri (World Imagery, Wayback), Airbus OneAtlas, Mapbox, CloudRF, Photon
+// Esri (World Imagery, Wayback), Airbus OneAtlas, Mapbox, CloudRF, Photon, OpenCelliD
 // (src/connectors/imagery-addons.test.js checks this list against the registry).
 // Hosts the user types in (a custom XYZ / WMTS server) arrive at run time
 // from the page (GL_NO_STORE_HOSTS) and are kept in the gl-meta cache.
@@ -93,6 +93,7 @@ const NO_STORE_HOST_PATTERNS = [
   /(^|\.)mapbox\.com$/,
   /^api\.cloudrf\.com$/,
   /^photon\.komoot\.io$/,
+  /(^|\.)opencellid\.org$/, // 0.16.2-beta: the request URL carries the user's token
 ];
 const dynamicNoStore = new Set();
 const META_CACHE = 'gl-meta';
