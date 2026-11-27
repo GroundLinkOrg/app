@@ -1,4 +1,4 @@
-import{uuid as k,dataUrlToBytes as P,makeZip as C}from"./zip-DVtrFNzF.js";import{buildKml as M,buildGroundOverlayKml as $}from"./kml-CGIY26C3.js";function m(e){return String(e??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function h(e,o,a){const n=a.map(t=>`    <Content ignore="false" zipEntry="${m(t)}"/>`).join(`
+import{uuid as k,dataUrlToBytes as P,makeZip as C}from"./zip-DVtrFNzF.js";import{buildKml as M,buildGroundOverlayKml as $}from"./kml-C8ELxPjo.js";function m(e){return String(e??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function h(e,o,a){const n=a.map(t=>`    <Content ignore="false" zipEntry="${m(t)}"/>`).join(`
 `);return`<?xml version="1.0" encoding="UTF-8"?>
 <MissionPackageManifest version="2">
   <Configuration>
