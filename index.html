@@ -7,7 +7,7 @@
          connect-src is an explicit allowlist — no wildcard https:. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-W2WFH2+T7LHw/LY8j3NwAfximvYUToqraYOvJKGTymg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://opencellid.org https://api.cloudrf.com https://planetarycomputer.microsoft.com https://ows.digitalearth.africa https://s3.amazonaws.com https://tiles.mapterhorn.com https://data.source.coop https://jrc-ghsl.s3.amazonaws.com https://apps.fcc.gov https://www.fcc.gov https://fccid.io https://photon.komoot.io https://celestrak.org https://server.arcgisonline.com https://services.arcgisonline.com https://wayback.maptiles.arcgis.com https://metadata.maptiles.arcgis.com https://s3-us-west-2.amazonaws.com https://service.pdok.nl https://data.geopf.fr https://www.ign.es https://wmts.geo.admin.ch https://mapsneu.wien.gv.at https://mapy.geoportal.gov.pl https://wmts3.geoportail.lu https://geo.api.vlaanderen.be https://www.wms.nrw.de https://geoservices.bayern.de https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://wmts.nlsc.gov.tw https://maps.six.nsw.gov.au https://tiles.maaamet.ee https://ags.cuzk.cz https://geodienste.sachsen.de https://tiles.maps.eox.at https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org https://tile.openstreetmap.org https://tiles.openfreemap.org https://fonts.openmaptiles.org https://api.mapbox.com https://authenticate.foundation.api.oneatlas.airbus.com https://access.foundation.api.oneatlas.airbus.com https://view.geoapi-airbusds.com https://*.pamdas.org ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:* data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-W2WFH2+T7LHw/LY8j3NwAfximvYUToqraYOvJKGTymg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://opencellid.org https://api.ohsome.org https://api.cloudrf.com https://planetarycomputer.microsoft.com https://ows.digitalearth.africa https://s3.amazonaws.com https://tiles.mapterhorn.com https://data.source.coop https://jrc-ghsl.s3.amazonaws.com https://apps.fcc.gov https://www.fcc.gov https://fccid.io https://photon.komoot.io https://celestrak.org https://server.arcgisonline.com https://services.arcgisonline.com https://wayback.maptiles.arcgis.com https://metadata.maptiles.arcgis.com https://s3-us-west-2.amazonaws.com https://service.pdok.nl https://data.geopf.fr https://www.ign.es https://wmts.geo.admin.ch https://mapsneu.wien.gv.at https://mapy.geoportal.gov.pl https://wmts3.geoportail.lu https://geo.api.vlaanderen.be https://www.wms.nrw.de https://geoservices.bayern.de https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://wmts.nlsc.gov.tw https://maps.six.nsw.gov.au https://tiles.maaamet.ee https://ags.cuzk.cz https://geodienste.sachsen.de https://tiles.maps.eox.at https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org https://tile.openstreetmap.org https://tiles.openfreemap.org https://fonts.openmaptiles.org https://api.mapbox.com https://authenticate.foundation.api.oneatlas.airbus.com https://access.foundation.api.oneatlas.airbus.com https://view.geoapi-airbusds.com https://*.pamdas.org ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:* data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
     />
     <!-- No-referrer: suppress Referer header on cross-origin requests. -->
     <meta name="referrer" content="no-referrer" />
@@ -34,9 +34,9 @@
     />
 
     <!-- Sora (display) + Hanken Grotesk (body). No Inter/Roboto/Arial. -->
-    <script type="module" crossorigin src="./assets/index-DzXvMHDc.js"></script>
+    <script type="module" crossorigin src="./assets/index-BO75teaG.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/maplibre-Ewvzyz2e.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-UbWvpR7W.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C79WBxTZ.css">
   </head>
   <body data-mode="user">
     <div class="app" id="app">
@@ -933,7 +933,7 @@
                 <p class="help" id="cellAttribution"></p>
               </div>
 
-              <p class="help" id="cellHelp">Runs for one area: the mission area, or a boundary or area from an imported file (pick it under Area). Fetches the cell towers in and just around that area live from OpenStreetMap via Overpass API — no file upload needed, works anywhere. Towers are modelled as omni transmitters through the terrain engine. Planning-grade, not an operator map. © OpenStreetMap contributors (ODbL).</p>
+              <p class="help" id="cellHelp">Runs for one area: the mission area, or a boundary or area from an imported file (pick it under Area). Fetches the cell towers in and just around that area when you run it: from OpenCelliD when you connected it with your free token (Settings → Connectors), else from OpenStreetMap (the ohsome API, then the Overpass servers). Towers fetched before are kept in this browser in case those services are down. Towers are modelled as omni transmitters through the terrain engine. Planning-grade, not an operator map.</p>
             </div>
           </section>
             </div>
