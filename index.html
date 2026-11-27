@@ -7,7 +7,7 @@
          connect-src is an explicit allowlist — no wildcard https:. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-W2WFH2+T7LHw/LY8j3NwAfximvYUToqraYOvJKGTymg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://api.cloudrf.com https://planetarycomputer.microsoft.com https://ows.digitalearth.africa https://s3.amazonaws.com https://tiles.mapterhorn.com https://data.source.coop https://jrc-ghsl.s3.amazonaws.com https://apps.fcc.gov https://www.fcc.gov https://fccid.io https://photon.komoot.io https://celestrak.org https://server.arcgisonline.com https://services.arcgisonline.com https://wayback.maptiles.arcgis.com https://metadata.maptiles.arcgis.com https://s3-us-west-2.amazonaws.com https://service.pdok.nl https://data.geopf.fr https://www.ign.es https://wmts.geo.admin.ch https://mapsneu.wien.gv.at https://mapy.geoportal.gov.pl https://wmts3.geoportail.lu https://geo.api.vlaanderen.be https://www.wms.nrw.de https://geoservices.bayern.de https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://wmts.nlsc.gov.tw https://maps.six.nsw.gov.au https://tiles.maaamet.ee https://ags.cuzk.cz https://geodienste.sachsen.de https://tiles.maps.eox.at https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org https://tile.openstreetmap.org https://tiles.openfreemap.org https://fonts.openmaptiles.org https://api.mapbox.com https://authenticate.foundation.api.oneatlas.airbus.com https://access.foundation.api.oneatlas.airbus.com https://view.geoapi-airbusds.com https://*.pamdas.org ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:* data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-W2WFH2+T7LHw/LY8j3NwAfximvYUToqraYOvJKGTymg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://api.cloudrf.com https://planetarycomputer.microsoft.com https://ows.digitalearth.africa https://s3.amazonaws.com https://tiles.mapterhorn.com https://data.source.coop https://jrc-ghsl.s3.amazonaws.com https://apps.fcc.gov https://www.fcc.gov https://fccid.io https://photon.komoot.io https://celestrak.org https://server.arcgisonline.com https://services.arcgisonline.com https://wayback.maptiles.arcgis.com https://metadata.maptiles.arcgis.com https://s3-us-west-2.amazonaws.com https://service.pdok.nl https://data.geopf.fr https://www.ign.es https://wmts.geo.admin.ch https://mapsneu.wien.gv.at https://mapy.geoportal.gov.pl https://wmts3.geoportail.lu https://geo.api.vlaanderen.be https://www.wms.nrw.de https://geoservices.bayern.de https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://wmts.nlsc.gov.tw https://maps.six.nsw.gov.au https://tiles.maaamet.ee https://ags.cuzk.cz https://geodienste.sachsen.de https://tiles.maps.eox.at https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org https://tile.openstreetmap.org https://tiles.openfreemap.org https://fonts.openmaptiles.org https://api.mapbox.com https://authenticate.foundation.api.oneatlas.airbus.com https://access.foundation.api.oneatlas.airbus.com https://view.geoapi-airbusds.com https://*.pamdas.org ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:* data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
     />
     <!-- No-referrer: suppress Referer header on cross-origin requests. -->
     <meta name="referrer" content="no-referrer" />
@@ -34,9 +34,9 @@
     />
 
     <!-- Sora (display) + Hanken Grotesk (body). No Inter/Roboto/Arial. -->
-    <script type="module" crossorigin src="./assets/index-Dn5oMpDC.js"></script>
+    <script type="module" crossorigin src="./assets/index-ChoIJXsz.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/maplibre-Ewvzyz2e.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DFfNh3Ff.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-B28TYyIp.css">
   </head>
   <body data-mode="user">
     <div class="app" id="app">
@@ -508,9 +508,9 @@
                   </div>
                 </div>
                 <div style="flex:1">
-                  <label class="field-label" for="rxHeight">Rx height (handheld)</label>
+                  <label class="field-label" for="rxHeight" title="Receiver antenna above ground: a handheld (1.5 m) up to a receiver on a drone (150 m). P.1812 and ITM are valid for terminals up to 3 km.">Rx height</label>
                   <div class="input-row">
-                    <input class="input" id="rxHeight" type="number" value="1.5" min="0.5" max="50" step="0.5" />
+                    <input class="input" id="rxHeight" type="number" value="1.5" min="0.5" max="150" step="0.5" />
                     <span class="input-suffix">m</span>
                   </div>
                 </div>
@@ -817,11 +817,19 @@
                 </div>
 
                 <button class="btn btn--block" type="button" id="clearDrone">Remove drone</button>
+              </div>
 
                 <hr class="rule" />
 
+                <!-- M63: the flight envelope needs no relay drone, so it sits outside #dronePanel. -->
                 <button class="btn btn--block" type="button" id="addGcs">Flight envelope — place GCS</button>
                 <div id="gcsPanel" hidden>
+                  <!-- M63: Standard (one C2 link, as before) or FPV (C2 + video, presets, clutter) -->
+                  <div class="segmented env-mode" role="group" aria-label="Envelope mode" id="envMode">
+                    <button class="segmented__btn is-active" type="button" data-mode="standard" aria-pressed="true">Standard</button>
+                    <button class="segmented__btn" type="button" data-mode="fpv" aria-pressed="false">FPV</button>
+                  </div>
+                  <div id="envStandard">
                   <div class="input-row">
                     <div style="flex:1">
                       <label class="field-label" for="c2Freq">C2 freq</label>
@@ -840,8 +848,10 @@
                     <div class="legend__row"><span class="legend__swatch" style="background: var(--feat-event); opacity:.45"></span>Terrain shadow (climb to clear)</div>
                   </div>
                   <p class="help" id="envHelp">Place the GCS on the map, then compute the fly / link zone by altitude band.</p>
+                  </div>
+                  <div id="envFpv" hidden></div>
+                  <button class="btn btn--block" type="button" id="clearGcs">Remove GCS and envelope</button>
                 </div>
-              </div>
             </div>
           </section>
 
@@ -849,7 +859,7 @@
           <section class="section" aria-labelledby="cellTitle">
             <div class="section__head">
               <span class="section__title" id="cellTitle">Cellular coverage</span>
-              <span class="section__hint">live OSM towers</span>
+              <span class="section__hint">towers in the area</span>
             </div>
             <div class="section__body">
               <label class="check"><input type="checkbox" id="cellEnabled" /><span>Show cellular layer</span></label>
@@ -864,9 +874,38 @@
                   <label class="check check--inline"><input type="checkbox" class="cell-type" value="NR" checked /><span><span class="cell-type__dot" style="background: var(--s1)"></span>5G · NR</span></label>
                 </div>
 
+                <!-- Which area the run covers: the mission area (default) or an imported polygon. -->
+                <div class="cell-area" id="cellAreaRow" hidden>
+                  <label class="field-label" for="cellAreaSelect">Area</label>
+                  <select class="input" id="cellAreaSelect"></select>
+                  <button class="btn btn--ghost btn--sm" type="button" id="cellAreaDraw" title="Draw a new mission area on the map">Draw new</button>
+                </div>
+
+                <!-- No area at all: no run; cellular never fetches towers for the whole map. -->
+                <div class="cell-aoi-note" id="cellAoiNote" role="note" hidden>
+                  <p class="cell-aoi-note__text" id="cellAoiNoteText">Draw an area of interest first. Cellular coverage is computed inside that area only, so towers are never fetched for the whole map.</p>
+                  <div class="input-row">
+                    <button class="btn btn--sm" type="button" id="cellDrawPolygon">Draw area</button>
+                    <button class="btn btn--ghost btn--sm" type="button" id="cellDrawRadius">Draw radius</button>
+                  </div>
+                </div>
+
                 <div class="input-row">
                   <button class="btn btn--primary" type="button" id="showCellBtn" aria-pressed="false">Show coverage</button>
                   <button class="btn" type="button" id="clearCellBtn">Clear</button>
+                </div>
+
+                <!-- Run progress: real steps (snapshot → Overpass mirror k of n → worker rows). -->
+                <div class="run-progress" id="cellProgress" hidden>
+                  <div class="run-progress__head">
+                    <span class="run-progress__label" id="cellProgressLabel">Looking for towers</span>
+                    <span class="run-progress__pct" id="cellProgressPct" data-numeric>0%</span>
+                    <button class="btn btn--ghost btn--sm" type="button" id="cellCancelBtn">Cancel</button>
+                  </div>
+                  <div class="progress" id="cellProgressTrack" role="progressbar" aria-label="Cellular coverage progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress__bar" id="cellProgressBar"></div>
+                  </div>
+                  <p class="run-progress__detail" id="cellProgressDetail" data-numeric aria-live="polite"></p>
                 </div>
                 <div class="bestnet" id="cellBestNet" hidden>
                   <span class="bestnet__label">Best signal</span>
@@ -886,10 +925,15 @@
                 </div>
 
                 <p class="help" id="cellReadout" data-numeric></p>
+                <!-- Everything else about the masts and networks, only on request. -->
+                <details class="disclosure cell-more" id="cellMore" hidden>
+                  <summary>Additional information</summary>
+                  <div class="cell-info cell-more__body" id="cellMoreBody"></div>
+                </details>
                 <p class="help" id="cellAttribution"></p>
               </div>
 
-              <p class="help" id="cellHelp">Fetches cell-tower locations live from OpenStreetMap via Overpass API — no file upload needed, works anywhere. Towers are modelled as omni transmitters through the terrain engine. Planning-grade, not an operator map. © OpenStreetMap contributors (ODbL).</p>
+              <p class="help" id="cellHelp">Runs for one area: the mission area, or a boundary or area from an imported file (pick it under Area). Fetches the cell towers in and just around that area live from OpenStreetMap via Overpass API — no file upload needed, works anywhere. Towers are modelled as omni transmitters through the terrain engine. Planning-grade, not an operator map. © OpenStreetMap contributors (ODbL).</p>
             </div>
           </section>
             </div>
