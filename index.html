@@ -7,7 +7,7 @@
          connect-src is an explicit allowlist — no wildcard https:. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-W2WFH2+T7LHw/LY8j3NwAfximvYUToqraYOvJKGTymg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://opencellid.org https://api.ohsome.org https://api.cloudrf.com https://planetarycomputer.microsoft.com https://ows.digitalearth.africa https://s3.amazonaws.com https://tiles.mapterhorn.com https://data.source.coop https://jrc-ghsl.s3.amazonaws.com https://apps.fcc.gov https://www.fcc.gov https://fccid.io https://photon.komoot.io https://celestrak.org https://server.arcgisonline.com https://services.arcgisonline.com https://wayback.maptiles.arcgis.com https://metadata.maptiles.arcgis.com https://s3-us-west-2.amazonaws.com https://service.pdok.nl https://data.geopf.fr https://www.ign.es https://wmts.geo.admin.ch https://mapsneu.wien.gv.at https://mapy.geoportal.gov.pl https://wmts3.geoportail.lu https://geo.api.vlaanderen.be https://www.wms.nrw.de https://geoservices.bayern.de https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://wmts.nlsc.gov.tw https://maps.six.nsw.gov.au https://tiles.maaamet.ee https://ags.cuzk.cz https://geodienste.sachsen.de https://tiles.maps.eox.at https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org https://tile.openstreetmap.org https://tiles.openfreemap.org https://fonts.openmaptiles.org https://api.mapbox.com https://authenticate.foundation.api.oneatlas.airbus.com https://access.foundation.api.oneatlas.airbus.com https://view.geoapi-airbusds.com https://*.pamdas.org ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:* data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-W2WFH2+T7LHw/LY8j3NwAfximvYUToqraYOvJKGTymg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://api.brandmeister.network https://overpass.private.coffee https://opencellid.org https://api.ohsome.org https://api.cloudrf.com https://planetarycomputer.microsoft.com https://ows.digitalearth.africa https://s3.amazonaws.com https://tiles.mapterhorn.com https://data.source.coop https://stac.overturemaps.org https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com https://jrc-ghsl.s3.amazonaws.com https://apps.fcc.gov https://www.fcc.gov https://fccid.io https://photon.komoot.io https://celestrak.org https://server.arcgisonline.com https://services.arcgisonline.com https://wayback.maptiles.arcgis.com https://metadata.maptiles.arcgis.com https://s3-us-west-2.amazonaws.com https://service.pdok.nl https://data.geopf.fr https://www.ign.es https://wmts.geo.admin.ch https://mapsneu.wien.gv.at https://mapy.geoportal.gov.pl https://wmts3.geoportail.lu https://geo.api.vlaanderen.be https://www.wms.nrw.de https://geoservices.bayern.de https://basemap.nationalmap.gov https://cyberjapandata.gsi.go.jp https://wmts.nlsc.gov.tw https://maps.six.nsw.gov.au https://tiles.maaamet.ee https://ags.cuzk.cz https://geodienste.sachsen.de https://tiles.maps.eox.at https://a.tile.opentopomap.org https://b.tile.opentopomap.org https://c.tile.opentopomap.org https://tile.openstreetmap.org https://tiles.openfreemap.org https://fonts.openmaptiles.org https://api.mapbox.com https://authenticate.foundation.api.oneatlas.airbus.com https://access.foundation.api.oneatlas.airbus.com https://view.geoapi-airbusds.com https://*.pamdas.org ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:* data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
     />
     <!-- No-referrer: suppress Referer header on cross-origin requests. -->
     <meta name="referrer" content="no-referrer" />
@@ -34,9 +34,9 @@
     />
 
     <!-- Sora (display) + Hanken Grotesk (body). No Inter/Roboto/Arial. -->
-    <script type="module" crossorigin src="./assets/index-BDBpFxB4.js"></script>
+    <script type="module" crossorigin src="./assets/index-DkgQ-YLd.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/maplibre-Ewvzyz2e.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CZcOGNqc.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-I6Mqoh6q.css">
   </head>
   <body data-mode="user">
     <div class="app" id="app">
@@ -224,6 +224,9 @@
               <span class="section__hint">where comms are needed</span>
             </div>
             <div class="section__body">
+              <label class="field-label mission-name-field" for="missionName">Mission name
+                <input class="input" id="missionName" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Operation Ridgeline" />
+              </label>
               <div class="segmented" role="group" aria-label="Mission input mode" id="missionModes">
                 <button class="segmented__btn is-active" type="button" data-mode="area" aria-pressed="true">Area</button>
                 <button class="segmented__btn" type="button" data-mode="sites" aria-pressed="false">Sites</button>
@@ -423,7 +426,13 @@
                     <label class="field-label" style="flex:1">Sens dBm<input class="input input--mini" name="sens" type="number" step="1" /></label>
                     <label class="field-label" style="flex:1" title="Antenna gain of this radio's antenna. Empty = the role's default.">Ant dBi<input class="input input--mini" name="gain" type="number" step="0.5" /></label>
                     <label class="field-label" style="flex:1" title="Cable, connector and duplexer loss between radio and antenna">Loss dB<input class="input input--mini" name="loss" type="number" min="0" max="30" step="0.5" /></label>
-                    <label class="field-label" style="flex:1" title="Optional unit price for the costed BOM (M26) — your figure, never fetched">Price €<input class="input input--mini" name="price" type="number" min="0" step="1" /></label>
+                    <label class="field-label" style="flex:1" title="Optional unit price for the costed parts list — your figure, never fetched">Price €<input class="input input--mini" name="price" type="number" min="0" step="1" /></label>
+                  </div>
+                  <div class="radio-editor__grid">
+                    <label class="field-label" style="flex:2" title="Radios in one net share their channel: a repeater with the handhelds and mobiles that use it. Only clashes between nets are conflicts. Empty = Main net.">Net<input class="input input--mini" name="net" type="text" placeholder="Main net" /></label>
+                    <label class="field-label" style="flex:1" title="Operating transmit frequency. Empty = the mission frequency. For a repeater: its output.">Tx MHz<input class="input input--mini" name="tx" type="number" step="0.0001" placeholder="mission" /></label>
+                    <label class="field-label" style="flex:1" title="Operating receive frequency. Empty = same as Tx. For a repeater: its input, which its field radios transmit on.">Rx MHz<input class="input input--mini" name="rx" type="number" step="0.0001" placeholder="= Tx" /></label>
+                    <label class="field-label" style="flex:1" title="DMR colour code (0–15). A known DMR repeater on the same frequency with another colour code is a warning, not a conflict. Empty for analogue radios.">CC<input class="input input--mini" name="cc" type="number" min="0" max="15" step="1" placeholder="—" /></label>
                   </div>
                   <div class="input-row">
                     <button class="btn btn--primary btn--sm" type="button" id="radioEditorSave">Save radio</button>
@@ -660,6 +669,13 @@
                   <span>dB</span>
                 </label>
               </div>
+              <div class="ci-known" id="ciKnownRow" hidden>
+                <label class="check" title="Adds known repeaters on the coverage frequency (co-channel, within 60 km VHF / 40 km UHF, the 10 nearest) to the Interference view. Each is one more transmitter in the next run, with its own power and antenna height. Off by default.">
+                  <input type="checkbox" id="ciKnownChk" />
+                  <span>Include known repeaters in the Interference view</span>
+                </label>
+                <p class="help" id="ciKnownNote" data-numeric></p>
+              </div>
               <div class="srv-legend" id="bestServerLegend" hidden></div>
 
               <p class="help" id="coverageHelp">
@@ -806,7 +822,13 @@
                 </div>
 
                 <button class="btn btn--primary btn--block" type="button" id="computeRelay">Compute relay coverage</button>
-                <button class="btn btn--block" type="button" id="optimizeDroneHeight" title="Test 50–500 m AGL and find the altitude that maximises coverage">Optimize altitude</button>
+                <div class="input-row">
+                  <label class="field-label" for="droneLimit" style="flex:0 0 auto" title="Most countries allow drones up to 120 m above ground without a special permit. The optimizer never goes above this.">Height limit</label>
+                  <input class="input" id="droneLimit" type="number" min="10" max="500" step="10" value="120" style="width:5.5em" aria-describedby="droneLimitHelp" />
+                  <span class="view-slider__val">m AGL</span>
+                </div>
+                <p class="help" id="droneLimitHelp">The usual limit without a special permit is 120 m above ground. Raise it only if you have permission.</p>
+                <button class="btn btn--block" type="button" id="optimizeDroneHeight" title="Test heights up to the height limit and pick the one that covers the most">Optimize altitude</button>
                 <div id="droneOptPanel" class="drone-opt-wrap" hidden></div>
 
                 <p class="help" id="droneGain">Place set. Compute to compare the airborne relay against a ground mast at the same spot.</p>
@@ -1047,6 +1069,9 @@
                 <label class="field-label" for="powerDroneWh">Drone pack</label>
                 <input class="input input--sm" type="number" id="powerDroneWh" min="20" max="2000" step="10" value="370" />
                 <span class="input-suffix">Wh</span>
+                <label class="field-label" for="powerDroneFlyH" title="How long the drone relay flies each day. Packs are recharged between flights.">Flies</label>
+                <input class="input input--sm" type="number" id="powerDroneFlyH" min="0" max="24" step="0.5" value="2" />
+                <span class="input-suffix">h/day</span>
               </div>
 
               <div class="input-row adv-flex">
@@ -1065,7 +1090,7 @@
                 <div class="power-bom" id="powerBom" aria-label="Mission bill of materials"></div>
               </div>
 
-              <p class="help" id="powerHelp">Budgets battery life, spares, recharge intervals, a solar budget for static sites and an ATAK powerbank — per node, from the M7 role assignment. Every figure is an indicative, editable default. Add radios in the Available Equipment first for radio-specific profiles.</p>
+              <p class="help" id="powerHelp">Budgets battery life, spares, recharge intervals, a solar budget for static sites and an ATAK powerbank — per site and per role, from the mission's sites and the role assignment. Every figure is an indicative, editable default. Add radios in the Available Equipment first for radio-specific profiles.</p>
 
               <p class="adv-hint" id="powerAdvHint">Switch to <strong>ADV</strong> mode for continuous-on tempo, battery bank, drone pack &amp; ATAK draw.</p>
             </div>
@@ -1080,9 +1105,11 @@
             <div class="section__body">
               <div class="export">
                 <button class="btn btn--block" type="button" id="exportGeotiffBtn">Export GeoTIFF / PNG+World</button>
+                <button class="btn btn--block" type="button" id="exportPngBtn">Export PNG image</button>
                 <button class="btn btn--block" type="button" id="exportKmzBtn">Export KMZ</button>
                 <button class="btn btn--block" type="button" id="exportGeojsonBtn">Export GeoJSON</button>
                 <button class="btn btn--block" type="button" id="exportTakBtn">Export TAK package</button>
+                <label class="check" id="takBasemapRow" hidden><input type="checkbox" id="takIncludeBasemap" checked> Include the offline basemap in the TAK package</label>
                 <button class="btn btn--block" type="button" id="pushTakBtn" hidden title="Send the plan to your TAK server (Connectors → TAK server). You confirm every push.">Push to TAK server…</button>
                 <p class="help" id="takLiveStatus" hidden></p>
                 <p class="help" id="dataExportHelp">GeoTIFF for QGIS, KMZ for Google Earth, GeoJSON for any GIS, CivTAK data package for ATAK. Raster exports carry the last coverage run; vector exports carry your sites, route, points, waypoints and AOI. Generated locally — nothing is uploaded (only <em>Push to TAK server…</em> sends anything, after you confirm).</p>
@@ -1094,6 +1121,24 @@
                 <p class="help">Your full mission as a local <code>.groundlink.json</code> — inputs only, coverage recomputes on load. The file contains your coordinates — keep it local.</p>
               </div>
             </div>
+          </section>
+
+          <!-- Map sheets (M58) — to-scale UTM sheets as a PDF -->
+          <section class="section" id="sheetsSection" aria-labelledby="sheetsTitle">
+            <div class="section__head">
+              <span class="section__title" id="sheetsTitle">Map sheets</span>
+              <span class="section__hint">To scale · UTM grid · PDF</span>
+            </div>
+            <div class="section__body" id="sheetsBody"></div>
+          </section>
+
+          <!-- ATAK offline basemap (M58 phase 4) — GeoPackage / MBTiles -->
+          <section class="section" id="bakeSection" aria-labelledby="bakeTitle">
+            <div class="section__head">
+              <span class="section__title" id="bakeTitle">ATAK basemap</span>
+              <span class="section__hint">Offline map · GeoPackage</span>
+            </div>
+            <div class="section__body" id="bakeBody"></div>
           </section>
 
           <!-- Typed map features -->
@@ -1269,6 +1314,14 @@
               <option value="off">Off (wheel zooms)</option>
             </select>
           </div>
+          <div class="map-flyout__field">
+            <label class="field-label" for="bearingRef" title="Which north every bearing in the app is written against: antenna pointing, satellite azimuths, the brief. Magnetic uses the World Magnetic Model for the mission date.">Bearings</label>
+            <select class="input" id="bearingRef" aria-label="Bearings against true, grid or magnetic north">
+              <option value="true">True north (T)</option>
+              <option value="grid">Grid north (G)</option>
+              <option value="magnetic">Magnetic north (M)</option>
+            </select>
+          </div>
           <!-- Operation date/time → day/night sky position -->
           <div class="map-flyout__field">
             <label class="field-label" for="opDatetime" title="Operation date/time — sets sun position for day/night sky">Operation date &amp; time</label>
@@ -1373,13 +1426,17 @@
           <span class="k">Zoom</span>
           <span class="v" id="statusZoom" data-numeric>—</span>
         </span>
+        <span class="statusbar__sep" aria-hidden="true"></span>
+        <span class="statusbar__item" id="statusDeclItem">
+          <span class="v" id="statusDecl" data-numeric>—</span>
+        </span>
         <span class="statusbar__spacer"></span>
         <span class="statusbar__item statusbar__item--offline" id="offlineIndicator" hidden title="No network — running on cached tiles and app shell">
           <span class="status-offline">⚠ Offline</span>
         </span>
         <span class="statusbar__sep" id="statusOfflineSep" aria-hidden="true" hidden></span>
         <span class="statusbar__item" id="statusPaceWrap" hidden>
-          <span class="badge badge--warn" id="statusPace">PACE: Airborne = Alternate</span>
+          <span class="badge badge--warn" id="statusPace">PACE: drone not in the plan</span>
         </span>
         <span class="statusbar__sep" id="statusPaceSep" aria-hidden="true" hidden></span>
         <span class="statusbar__item" id="statusAoiItem">

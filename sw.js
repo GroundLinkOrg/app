@@ -24,7 +24,7 @@
 // which is what makes the browser install the new worker at all — the old
 // byte-stable SW was why users kept seeing stale builds. In dev / unbuilt
 // copies the placeholder survives; collapse it to 'dev'.
-let BUILD_ID = '0.18.1-beta+2cde955';
+let BUILD_ID = '0.20.0-beta+2d6c506';
 if (BUILD_ID.includes('GL_BUILD_ID')) BUILD_ID = 'dev';
 
 // Shell cache is per-build: the activate step deletes every other groundlink
@@ -93,6 +93,7 @@ const NO_STORE_HOST_PATTERNS = [
   /(^|\.)mapbox\.com$/,
   /^api\.cloudrf\.com$/,
   /^photon\.komoot\.io$/,
+  /^api\.brandmeister\.network$/, // M58 phase 5: read live, kept only in IndexedDB for 24 h
   /(^|\.)opencellid\.org$/, // 0.16.2-beta: the request URL carries the user's token
 ];
 const dynamicNoStore = new Set();
@@ -209,6 +210,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(fetch(request));
     return;
   }
+
+  // M58 phase 4: a basemap bake asks for thousands of tiles with cache: 'no-store';
+  // they must not fill (and evict) the tile cache the map uses. Let the network answer.
+  if (request.cache === 'no-store') return;
 
   if (isTileRequest(url)) {
     event.respondWith(tileStrategy(request));
